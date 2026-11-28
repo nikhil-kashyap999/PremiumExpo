@@ -12,12 +12,14 @@ export default function AppLayout() {
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="chatScreen" />
-          <Stack.Screen name="chatSettings" />
+          <Stack.Screen name="privacySettings" />
+          <Stack.Screen name="notificationsSettings" />
+          <Stack.Screen name="helpAndSupportSettings" />
         </Stack>
         <Toast />
         <LoadingModal />
         <NotificationCard />
-        <MessageModal/>
+        <MessageModal />
       </SocketProvider>
     </>
   );

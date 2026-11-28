@@ -19,11 +19,14 @@ export default function SettingSection({ heading }: { heading?: string }) {
           title="Notifications"
           icon={"notifications"}
           subtitle="Notifications related settings"
+          onPress={()=>router.push("/(app)/notificationsSettings")}
         />
         <SectionItem
           title="Privacy & Security"
           icon={"security"}
           subtitle="Manage your Privacy and Security settings"
+          onPress={()=>router.push("/(app)/privacySettings")}
+
         />
         <SectionItem
           title="Chat Setting"
@@ -32,10 +35,11 @@ export default function SettingSection({ heading }: { heading?: string }) {
           onPress={()=>router.push("/(app)/chatSettings")}
         />
         <SectionItem
-          title="Help & Support"
-          icon={"help"}
           isLast
+          icon={"help"}
+          title="Help & Support"
           subtitle="Contact and help settings"
+          onPress={()=>router.push("/(app)/helpAndSupportSettings")}
         />
       </View>
     </View>
