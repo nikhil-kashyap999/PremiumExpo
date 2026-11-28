@@ -23,7 +23,7 @@ export default function profile() {
   };
 
   return (
-    <SafeAreaView className={`flex-1 dark:bg-black bg-white duration-150`}>
+    <SafeAreaView className={`flex-1 dark:bg-black bg-[#f2f2f2] duration-150`}>
       <CustomStatusBar />
       <Header title="Profile" />
       <View className="px-4">

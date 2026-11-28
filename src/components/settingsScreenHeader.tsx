@@ -21,7 +21,7 @@ export default function settingsScreenHeader({
           className="h-14 w-14 px-3 flex justify-center items-center"
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={24} color={mode} />
+          <Ionicons name="arrow-back" size={24} color={mode==="dark"?"white":"black"} />
         </TouchableOpacity>
 
         <View>
