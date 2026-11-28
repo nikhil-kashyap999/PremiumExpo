@@ -40,7 +40,7 @@ export default function MessageInput() {
             >
               <Ionicons
                 name="send"
-                size={25}
+                size={20}
                 color={isDark ? "white" : "black"}
               />
             </TouchableOpacity>

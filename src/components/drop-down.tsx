@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Pressable,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, Pressable, TouchableOpacity } from "react-native";
 import Animated, {
   Easing,
   interpolate,
@@ -14,6 +8,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { DropDownOptionType, useDropDown } from "@/store/dropDown-store";
+import Icon from "@expo/vector-icons/MaterialIcons";
 
 const DURATION = 250;
 
@@ -63,21 +58,26 @@ export default function DropDown() {
   if (!mounted) return null;
 
   return (
-    <View style={styles.container}>
+    <View className="absolute inset-0 z-50">
       {/* Backdrop: bahar tap karne par band */}
       <Animated.View
-        style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}
+        className="absolute inset-0 bg-black/50"
+        style={backdropStyle}
       >
-        <Pressable style={StyleSheet.absoluteFill} onPress={hideDropDown} />
+        <Pressable className="absolute inset-0" onPress={hideDropDown} />
       </Animated.View>
 
       {/* Panel */}
-      <Animated.View style={[styles.panel, panelStyle]}>
+      <Animated.View
+        className="absolute right-[15px] mt-[100px] w-[150px] min-w-[200px] gap-[5px] rounded-xl bg-[#2c2c2c] px-2 py-2.5 shadow-lg shadow-black/20 elevation-8"
+        style={panelStyle}
+      >
         {dropDownOptions.map((option) => (
           <DropDownSection
             key={option.id}
             option={option}
             onClose={hideDropDown}
+            iconName={option.iconName}
           />
         ))}
       </Animated.View>
@@ -88,13 +88,15 @@ export default function DropDown() {
 function DropDownSection({
   option,
   onClose,
+  iconName,
 }: {
-  option: DropDownOptionType;
   onClose: () => void;
+  option: DropDownOptionType;
+  iconName?: keyof typeof Icon.glyphMap;
 }) {
   return (
     <TouchableOpacity
-      className=" px-2 py-3 rounded-lg"
+      className="rounded-lg px-2 py-3 bg-neutral-700 flex flex-row items-center gap-x-2"
       onPress={() => {
         onClose();
         if (option.onPress) {
@@ -102,6 +104,7 @@ function DropDownSection({
         }
       }}
     >
+      {iconName && <Icon name={iconName} size={18} color={"#a3a3a3"}/>}
       <Text
         className={`text-base font-bold ${option.destructive ? "text-red-600" : "text-neutral-200"}`}
       >
@@ -110,30 +113,3 @@ function DropDownSection({
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    ...StyleSheet.absoluteFill,
-    zIndex: 50,
-  },
-  backdrop: {
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-  },
-  panel: {
-    width: 150,
-    marginTop: 100,
-    right: 15,
-    backgroundColor: "#2c2c2c",
-    borderRadius: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 8,
-    minWidth: 200,
-    elevation: 8, // Android shadow
-    shadowColor: "#000", // iOS shadow
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    position: "absolute",
-    rowGap: 5,
-  },
-});

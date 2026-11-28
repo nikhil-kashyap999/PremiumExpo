@@ -32,6 +32,9 @@ export default function ChatScreenHeader({
   const pulse = useSharedValue(1);
   const removeParticipant = useAuthStore((s) => s.removeParticipant);
 
+  const mode = useThemeStore((s) => s.mode);
+  const toggleTheme = useThemeStore((s) => s.toggleMode);
+
   useEffect(() => {
     progress.value = withTiming(isActive ? 1 : 0, {
       duration: 400,
@@ -59,6 +62,7 @@ export default function ChatScreenHeader({
     showDropDown([
       {
         id: "clear",
+        iconName:"delete",
         label: "Clear Chat",
         destructive: true,
         onPress: () => {
@@ -76,6 +80,14 @@ export default function ChatScreenHeader({
           );
         },
       },
+      {
+        id: "theme",
+        iconName:"light-mode",
+        label: mode === "dark" ? "light" : "dark",
+        onPress: () => {
+          toggleTheme();
+        },
+      },
     ]);
   };
   const back = () => {
@@ -88,7 +100,11 @@ export default function ChatScreenHeader({
         className="h-14 w-14 rounded-full px-3 flex justify-center items-center dark:bg-neutral-700 bg-neutral-300"
         onPress={back}
       >
-        <Ionicons name="arrow-back" size={24} color={isDark?"white":"black"} />
+        <Ionicons
+          name="arrow-back"
+          size={24}
+          color={isDark ? "white" : "black"}
+        />
       </TouchableOpacity>
       <View className="h-full flex-1 justify-center py-1 overflow-x-hidden">
         <View className="self-center flex-row items-center rounded-full px-1 py-1 dark:bg-neutral-700 bg-neutral-300 max-w-[80%]">
@@ -123,7 +139,11 @@ export default function ChatScreenHeader({
         className="h-14 w-14 rounded-full px-3 flex justify-center items-center dark:bg-neutral-700 bg-neutral-300"
         onPress={openMenu}
       >
-        <MaterialCommunityIcons name="dots-vertical" size={24} color={isDark?"white":"black"} />
+        <MaterialCommunityIcons
+          name="dots-vertical"
+          size={24}
+          color={isDark ? "white" : "black"}
+        />
       </TouchableOpacity>
     </View>
   );

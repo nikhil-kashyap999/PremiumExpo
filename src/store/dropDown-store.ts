@@ -1,17 +1,20 @@
 import { create } from "zustand";
+import Icon from "@expo/vector-icons/MaterialIcons";
+
 
 export type DropDownOptionType = {
   id: string;
   label: string;
-  destructive?: boolean;
   onPress?: () => void;
+  destructive?: boolean;
+  iconName?: keyof typeof Icon.glyphMap;
 };
 
 type Prop = {
   isVisible: boolean;
+  hideDropDown: () => void;
   options: DropDownOptionType[];
   showDropDown: (options: DropDownOptionType[]) => void;
-  hideDropDown: () => void;
 };
 
 export const useDropDown = create<Prop>((set) => ({
