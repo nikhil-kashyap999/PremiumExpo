@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { useSocketStore } from "@/store/socketStore";
+import { Text, View } from "react-native";
 
 type PropType = {
   title: string;
@@ -13,15 +14,29 @@ export default function Header({
   onBackPress,
   rightComponent,
 }: PropType) {
+  const status = useSocketStore((s) => s.status);
+  const statusText =
+    status === "connecting"
+      ? "Connecting..."
+      : status === "disconnected"
+        ? "Disconnected"
+        : "";
+
+  const statusColor =
+    status === "connecting"
+      ? "text-amber-500"
+      : status === "disconnected"
+        ? "text-red-500"
+        : "";
+
   return (
     <View className="flex flex-row justify-between items-center py-3 px-3">
-      <Text className="text-3xl text-sky-400 font-extrabold tracking-wide">{title}</Text>
-      {/* <TouchableOpacity
-        onPress={handleShowOptionModule}
-        style={styles.threeDotContainer}
-      >
-        <Icon name="ellipsis-vertical" size={22} color={titleColor} />
-      </TouchableOpacity> */}
+      <View>
+        <Text className="text-3xl text-sky-400 font-extrabold tracking-wide">
+          {title}
+        </Text>
+        <Text className={`text-xs ${statusColor}`}>{statusText}</Text>
+      </View>
     </View>
   );
 }

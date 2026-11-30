@@ -2,6 +2,7 @@ import useChatRoom from "@/hooks/useChatRoom";
 import { ContactType } from "@/hooks/useFetchContacts";
 import { useAuthStore } from "@/store/auth-store";
 import { useDropDown } from "@/store/dropDown-store";
+import { useSocketStore } from "@/store/socketStore";
 import { useThemeStore } from "@/store/theme-store";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
@@ -10,12 +11,12 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Alert, Text, TouchableOpacity, View } from "react-native";
 import Animated, {
-  Easing,
-  interpolateColor,
-  useAnimatedStyle,
-  useSharedValue,
-  withSequence,
-  withTiming,
+    Easing,
+    interpolateColor,
+    useAnimatedStyle,
+    useSharedValue,
+    withSequence,
+    withTiming,
 } from "react-native-reanimated";
 
 export default function ChatScreenHeader({
@@ -34,6 +35,8 @@ export default function ChatScreenHeader({
 
   const mode = useThemeStore((s) => s.mode);
   const toggleTheme = useThemeStore((s) => s.toggleMode);
+
+  const socketStatus = useSocketStore((state) => state.status);
 
   useEffect(() => {
     progress.value = withTiming(isActive ? 1 : 0, {
@@ -62,7 +65,7 @@ export default function ChatScreenHeader({
     showDropDown([
       {
         id: "clear",
-        iconName:"delete",
+        iconName: "delete",
         label: "Clear Chat",
         destructive: true,
         onPress: () => {
@@ -82,7 +85,7 @@ export default function ChatScreenHeader({
       },
       {
         id: "theme",
-        iconName:"light-mode",
+        iconName: "light-mode",
         label: mode === "dark" ? "light" : "dark",
         onPress: () => {
           toggleTheme();
@@ -130,7 +133,13 @@ export default function ChatScreenHeader({
               className="text-center text-sm font-bold"
               style={animatedStyle}
             >
-              {isActive ? "Online" : "Offline"}
+              {socketStatus === "connecting"
+                ? "Connecting..."
+                : socketStatus === "connected"
+                  ? isActive
+                    ? "Online"
+                    : "Offline"
+                  : "Offline"}
             </Animated.Text>
           </View>
         </View>

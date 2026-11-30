@@ -1,22 +1,28 @@
-import { SERVER_EVENTS } from "./events";
-import { Socket } from "socket.io-client";
+import { updateMessageStatusInDb } from "@/db/queries";
 import { useAuthStore } from "@/store/auth-store";
 import { ChatRoomStore } from "@/store/chat-store";
-import { useSocketStore } from "@/store/socketStore";
 import { ContactStore } from "@/store/contacts-store";
-import { IncomingMessageType, Status } from "@/types/BareMessageType";
 import { useNotificationStore, UserInfoType } from "@/store/notification-store";
+import { useSocketStore } from "@/store/socketStore";
+import { IncomingMessageType, Status } from "@/types/BareMessageType";
+import { Socket } from "socket.io-client";
 import { sendMessageStatus } from "./emitters";
-import { updateMessageStatusInDb } from "@/db/queries";
+import { SERVER_EVENTS } from "./events";
 
 export function registerSocketListners(socket: Socket) {
   const onConnect = () => {
     console.log("connected : ", socket.id);
     useSocketStore.getState().setStatus("connected");
   };
-  const onDisconnect = () => {
-    console.log("Disconnected");
-    useSocketStore.getState().setStatus("disconnected");
+  const onDisconnect = (reason: string) => {
+    console.log("Disconnected:", reason);
+    useSocketStore.getState().setStatus(
+      reason === "io client disconnect" ? "disconnected" : "connecting",
+    );
+  };
+  const onConnectError = (err: Error) => {
+    console.log("Connection error:", err.message);
+    useSocketStore.getState().setStatus("connecting");
   };
   const onNewMessage = (msg: IncomingMessageType) => {
     if (!msg?.senderid || !msg?.receiverid || typeof msg.message !== "string") {
@@ -76,10 +82,7 @@ export function registerSocketListners(socket: Socket) {
   socket.on(SERVER_EVENTS.MESSAGE_STATUS, onMessageStatus);
   socket.on(SERVER_EVENTS.INVITE_NOTIFICATION, onInviteNotification);
   socket.on(SERVER_EVENTS.MESSAGE_ERROR, (data) => { console.log("Message Error : ", data) })
-
-  socket.on("connect_error", async (err) => {
-    console.log(err);
-  });
+  socket.on("connect_error", onConnectError);
 
   return () => {
     socket.off("connect", onConnect);
@@ -89,8 +92,6 @@ export function registerSocketListners(socket: Socket) {
     socket.off(SERVER_EVENTS.PRESENCE_UPDATE, onPresence);
     socket.off(SERVER_EVENTS.MESSAGE_STATUS, onMessageStatus);
     socket.off(SERVER_EVENTS.INVITE_NOTIFICATION, onInviteNotification);
-    socket.off("connect_error", async (err) => {
-      console.log(err);
-    });
+    socket.off("connect_error", onConnectError);
   };
 }
