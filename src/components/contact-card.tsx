@@ -72,7 +72,6 @@ export default function ContactCard({
         onPress={onPress}
         onLongPress={() => openMenu(cardRef)}
         delayLongPress={300}
-        // style={[styles.container, customStyle]}
         className={`${customStyle} flex-row items-center rounded-3xl mb-2 overflow-hidden`}
       >
         {/* Left Section: Avatar + Info */}

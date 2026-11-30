@@ -5,8 +5,6 @@ import {
   Text,
   Easing,
   Animated,
-  Dimensions,
-  StyleSheet,
   TouchableOpacity,
 } from "react-native";
 function MessageModal() {
@@ -62,108 +60,38 @@ function MessageModal() {
   };
   if (!showContent) return;
   return (
-    <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
+    <Animated.View
+      className="absolute inset-0 z-50 items-center justify-center bg-black/50"
+      style={{ opacity: fadeAnim }}
+    >
       <Animated.View
-        style={[
-          styles.modal,
-          {
-            transform: [{ scale: scaleAnim }],
-          },
-        ]}
+        className="z-40 min-h-[180px] w-[85%] max-w-[340px] justify-between rounded-[14px] bg-black/50 px-[15px] pt-[15px] shadow-lg shadow-black/25 elevation-10"
+        style={{ transform: [{ scale: scaleAnim }] }}
       >
-        <View style={styles.messageCon}>
-          <View style={styles.modalHeading}>
-            <Text style={styles.modalHeadingStyle}>Message</Text>
+        <View className="mb-[25px] w-full">
+          <View className="mb-4 border-b-[0.5px] border-neutral-600 pb-2.5">
+            <Text className="text-center text-[17px] font-bold text-neutral-200">
+              Message
+            </Text>
           </View>
-          <Text style={styles.message}>
+          <Text className="text-center text-[15px] font-semibold leading-[22px] text-amber-50">
             {message || "message modal example"}
           </Text>
         </View>
-        <View style={styles.btnContainer}>
+        <View className="mb-[5px] border-t-[0.5px] border-neutral-600 py-0.5">
           <TouchableOpacity
-            style={styles.closeBtn}
+            className="w-full self-center rounded-[10px] py-3"
             activeOpacity={0.7}
             onPress={handleClose}
           >
-            <Text style={styles.btnText}>Close</Text>
+            <Text className="text-center text-base font-semibold text-rose-600">
+              Close
+            </Text>
           </TouchableOpacity>
         </View>
       </Animated.View>
     </Animated.View>
   );
 }
-
-const { width } = Dimensions.get("window");
-
-const styles = StyleSheet.create({
-  container: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-    zIndex: 50,
-  },
-  modal: {
-    paddingHorizontal: 15,
-    paddingTop: 15,
-    zIndex: 40,
-    width: width * 0.85,
-    maxWidth: 340,
-    borderRadius: 14,
-    backgroundColor: "#2c2c2c",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 10,
-    minHeight: 180,
-    justifyContent: "space-between",
-  },
-  messageCon: {
-    width: "100%",
-    height: "auto",
-    marginBottom: 25,
-  },
-  modalHeading: {
-    borderBottomColor: "#525252",
-    borderBottomWidth: 0.5,
-    paddingBottom: 10,
-    marginBottom: 16,
-  },
-  modalHeadingStyle: {
-    fontSize: 17,
-    textAlign: "center",
-    fontWeight: "bold",
-    color: "#e5e5e5",
-  },
-  message: {
-    fontSize: 15,
-    color: "#fffbeb",
-    fontWeight: "semibold",
-    textAlign: "center",
-    lineHeight: 22,
-  },
-  btnContainer: {
-    borderTopWidth: 0.5,
-    borderTopColor: "#525252",
-    paddingVertical: 2,
-    marginBottom: 5,
-  },
-  closeBtn: {
-    width: "100%",
-    paddingVertical: 12,
-    borderRadius: 10,
-    alignSelf: "center",
-  },
-  btnText: {
-    color: "#e11d48",
-    textAlign: "center",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-});
 
 export default MessageModal;

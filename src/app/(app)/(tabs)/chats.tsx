@@ -54,6 +54,18 @@ export default function ChatsScreen() {
     deleteAllMessagesFromStorage(conid);
   };
 
+  const getMenuOptions = (contact: ContactType) => [
+    {
+      label: "Clear chat",
+      onPress: () => handleClearMessages(contact._id),
+    },
+    {
+      label: "Remove",
+      destructive: true,
+      onPress: () => useToast.getState().createToast("In development"),
+    },
+  ];
+
   useEffect(() => {
     return () => {
       if (timer.current) clearTimeout(timer.current);
@@ -84,6 +96,7 @@ export default function ChatsScreen() {
           data={filteredContacts}
           showsVerticalScrollIndicator={false}
           keyExtractor={(contact: ContactType) => contact && contact._id}
+          contentContainerStyle={{ paddingHorizontal: 10 }}
           renderItem={({
             item,
             index,
@@ -101,18 +114,8 @@ export default function ChatsScreen() {
                 avatarURL={item.avatarUrl}
                 isActive={item.isActive}
                 onPress={() => onContactClick(item._id)}
-                menuOptions={[
-                  {
-                    label: "Clear chat",
-                    onPress: () => handleClearMessages(item._id),
-                  },
-                  {
-                    label: "Remove",
-                    onPress: () =>
-                      useToast.getState().createToast("In development"),
-                    destructive: true,
-                  },
-                ]}
+                customStyle={"bg-neutral-300 dark:bg-neutral-800"}
+                menuOptions={getMenuOptions(item)}
               />
             </Animated.View>
           )}
