@@ -24,7 +24,7 @@ export default function Header({
 
   const statusColor =
     status === "connecting"
-      ? "text-amber-500"
+      ? "text-amber-500 dark:text-neutral-200"
       : status === "disconnected"
         ? "text-red-500"
         : "";
