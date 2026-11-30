@@ -30,10 +30,10 @@ export default function profile() {
         <View className="w-full mt-1 max-h-20 py-3 dark:border dark:border-neutral-700 rounded-2xl px-3 flex-row items-center bg-neutral-300 dark:bg-neutral-800 mb-2">
           <Image
             source={{ uri: user?.avatarUrl }}
-            className="h-10 w-10 rounded-full"
+            style={{ width: 40, height: 40, borderRadius: 50 }}
             contentFit="cover"
-            placeholder={require("@/assets/images/default-avatar.png")}
-            transition={200}
+            placeholder={require("@/assets/images/default-avatar.png")} // blur-up placeholder
+            transition={200} // fade-in animation
           />
           {!user ? (
             <View className="flex-1 h-full px-4 justify-center">
