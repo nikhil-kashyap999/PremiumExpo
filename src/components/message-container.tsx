@@ -9,8 +9,8 @@ import { getConversationId } from "@/utils/chat-store.utils";
 import Animated, {
   FadeInLeft,
   FadeInRight,
-  SlideInDown,
-  SlideOutUp,
+  FadeInDown,
+  FadeOutUp,
 } from "react-native-reanimated";
 import { FlatList, GestureHandlerRootView } from "react-native-gesture-handler";
 import { Status } from "@/types/BareMessageType";
@@ -84,8 +84,8 @@ export function MessagesContainer() {
     <GestureHandlerRootView className="flex-1 relative">
       {isSyncing && (
         <Animated.View
-          entering={SlideInDown.duration(260)}
-          exiting={SlideOutUp.duration(220)}
+          entering={FadeInDown.duration(220)}
+          exiting={FadeOutUp.duration(180)}
           pointerEvents="none"
           className="absolute top-2 self-center z-10 flex-row items-center rounded-full bg-neutral-800 px-4 py-2 shadow-lg"
         >
