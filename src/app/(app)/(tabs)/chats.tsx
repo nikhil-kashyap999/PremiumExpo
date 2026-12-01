@@ -123,6 +123,7 @@ export default function ChatsScreen() {
                 username={item.username}
                 avatarURL={item.avatarUrl}
                 isActive={item.isActive}
+                unreadCount={item.unreadCount}
                 onPress={() => onContactClick(item._id)}
                 customStyle={"bg-neutral-300 dark:bg-neutral-800"}
                 menuOptions={getMenuOptions(item)}

@@ -26,6 +26,7 @@ type PropType = {
   customStyle?: {};
   showIcon?: boolean;
   menuOptions?: MenuOption[];
+  unreadCount?: number;
 };
 
 const MENU_WIDTH = 170;
@@ -38,6 +39,7 @@ export default function ContactCard({
   customStyle = {},
   showIcon = false,
   menuOptions = [],
+  unreadCount = 0,
 }: PropType) {
   const [menuVisible, setMenuVisible] = useState(false);
   const [menuPos, setMenuPos] = useState({ top: 0, left: 0 });
@@ -117,8 +119,18 @@ export default function ContactCard({
           </View>
         </View>
 
-        {/* Right Section: Three dots */}
+        {/* Right Section: Unread count + menu */}
         <View className="h-full flex-row items-center justify-end">
+          {unreadCount > 0 && (
+            <View
+              className="min-w-6 px-2 py-1 rounded-full bg-black items-center justify-center"
+              accessibilityLabel={`${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"}`}
+            >
+              <Text className="text-white text-xs font-bold">
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </Text>
+            </View>
+          )}
           <TouchableOpacity
             ref={dotsRef as any}
             className="py-6 px-4 justify-center items-center"

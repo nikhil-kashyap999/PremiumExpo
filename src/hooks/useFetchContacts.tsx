@@ -10,6 +10,7 @@ export type ContactType = {
   email: string;
   isActive: boolean;
   avatarUrl: string;
+  unreadCount?: number;
 };
 
 export default function useFetchContacts() {
