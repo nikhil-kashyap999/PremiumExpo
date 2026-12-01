@@ -11,12 +11,12 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Alert, Text, TouchableOpacity, View } from "react-native";
 import Animated, {
-    Easing,
-    interpolateColor,
-    useAnimatedStyle,
-    useSharedValue,
-    withSequence,
-    withTiming,
+  Easing,
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withTiming,
 } from "react-native-reanimated";
 
 export default function ChatScreenHeader({
@@ -130,7 +130,7 @@ export default function ChatScreenHeader({
               {participant.username ?? "Username"}
             </Text>
             <Animated.Text
-              className="text-center text-sm font-bold"
+              className="text-center text-xs font-bold"
               style={animatedStyle}
             >
               {socketStatus === "connecting"

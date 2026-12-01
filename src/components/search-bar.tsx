@@ -63,9 +63,7 @@ const SearchBar = ({
     <View>
       <Animated.View
         entering={FadeInDown.delay(100).duration(400)}
-        className={
-          "mt-4 flex flex-row items-center rounded-2xl overflow-hidden mx-2 border border-neutral-800 bg-neutral-900"
-        }
+        className="mt-4 flex flex-row items-center rounded-2xl overflow-hidden mx-2 dark:border dark:border-neutral-800 dark:bg-neutral-900 bg-neutral-300"
       >
         <View className="flex-1 h-14 flex-row flex items-center px-3">
           <Feather name="search" size={20} color="#3B82F6" className="mr-2" />
@@ -76,7 +74,7 @@ const SearchBar = ({
             onChangeText={(text) => handleSearch(text)}
             returnKeyType="search"
             autoCapitalize="none"
-            className="flex-1 h-full text-white"
+            className="flex-1 h-full dark:text-white"
           />
         </View>
         {query.length > 0 ? (
