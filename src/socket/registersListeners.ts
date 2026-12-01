@@ -9,89 +9,130 @@ import { Socket } from "socket.io-client";
 import { sendMessageStatus } from "./emitters";
 import { SERVER_EVENTS } from "./events";
 
-export function registerSocketListners(socket: Socket) {
-  const onConnect = () => {
-    console.log("connected : ", socket.id);
+interface PresencePayload {
+  userid: string;
+  isActive: boolean;
+}
+
+interface MessageStatusPayload {
+  messageid: string;
+  receiverid: string;
+  status: Status;
+  senderid?: string;
+}
+
+const socketStatusHandlers = {
+  onConnect(socket: Socket) {
+    console.log("Connected:", socket.id);
     useSocketStore.getState().setStatus("connected");
-  };
-  const onDisconnect = (reason: string) => {
+  },
+
+  onDisconnect(reason: string) {
     console.log("Disconnected:", reason);
-    useSocketStore.getState().setStatus(
-      reason === "io client disconnect" ? "disconnected" : "connecting",
-    );
-  };
-  const onConnectError = (err: Error) => {
-    console.log("Connection error:", err.message);
+    useSocketStore
+      .getState()
+      .setStatus(reason === "io client disconnect" ? "disconnected" : "connecting");
+  },
+
+  onConnectError(error: Error) {
+    console.log("Connection error:", error.message);
     useSocketStore.getState().setStatus("connecting");
-  };
-  const onNewMessage = (msg: IncomingMessageType) => {
-    if (!msg?.senderid || !msg?.receiverid || typeof msg.message !== "string") {
-      console.warn("Invalid message payload:", msg);
+  },
+};
+
+const isValidIncomingMessage = (message: IncomingMessageType) =>
+  Boolean(message?.senderid) &&
+  Boolean(message?.receiverid) &&
+  typeof message?.message === "string";
+
+const isValidStatus = (status: Status) =>
+  ["Pending", "Delivered", "Seen", "Sent", "Error"].includes(status);
+
+export function registerSocketListeners(socket: Socket) {
+  const onNewMessage = (message: IncomingMessageType) => {
+    if (!isValidIncomingMessage(message)) {
+      console.warn("Invalid message payload:", message);
       return;
     }
-    // if sender is not the one whom user chatting with show notification
-    if (msg.senderid !== useAuthStore.getState().participant?._id) {
-      const contact = ContactStore.getState().getContact(msg.senderid);
+
+    const authState = useAuthStore.getState();
+    const isChattingWithSender = message.senderid === authState.participant?._id;
+
+    if (!isChattingWithSender) {
+      const contact = ContactStore.getState().getContact(message.senderid);
       useNotificationStore.getState().showModal(
         {
-          username: contact?.username ?? "username",
+          username: contact?.username ?? "Unknown contact",
           avatarUrl: contact?.avatarUrl ?? null,
         },
         "new message",
       );
     }
-    ChatRoomStore.getState().handleIncomingMessage(msg);
-    const determinedMessageStatus: Status = msg.senderid === useAuthStore.getState().participant?._id ? "Seen" : "Delivered";
-    sendMessageStatus({ messageid: msg.messageid, receiverid: msg.senderid, status: determinedMessageStatus })
-    updateMessageStatusInDb(msg.messageid, determinedMessageStatus);
-  };
-  const onPresence = (contact: { userid: string; isActive: boolean }) => {
-    ContactStore.getState().updateContactPresence(contact);
-  };
-  const onInviteNotification = (obj: UserInfoType) => {
-    useNotificationStore
-      .getState()
-      .showModal(
-        { username: obj.username, avatarUrl: obj.avatarUrl },
-        "invite notification",
-      );
-  };
-  const onMessageAck = async (payload: {
-    messageid: string;
-    receiverid: string;
-    status: Status;
-  }) => {
-    ChatRoomStore.getState().updateMessageStatus(payload.messageid, payload.status);
-    updateMessageStatusInDb(payload.messageid, payload.status);
-  }
-  const onMessageStatus = async (payload: {
-    messageid: string,
-    receiverid: string,
-    status: Status,
-    senderid: string,
-  }) => {
-    ChatRoomStore.getState().updateMessageStatus(payload.messageid, payload.status);
-    updateMessageStatusInDb(payload.messageid, payload.status);
-  }
 
-  socket.on("connect", onConnect);
-  socket.on("disconnect", onDisconnect);
-  socket.on(SERVER_EVENTS.MESSAGE_NEW, onNewMessage);
-  socket.on(SERVER_EVENTS.MESSAGE_ACK, onMessageAck);
-  socket.on(SERVER_EVENTS.PRESENCE_UPDATE, onPresence);
-  socket.on(SERVER_EVENTS.MESSAGE_STATUS, onMessageStatus);
-  socket.on(SERVER_EVENTS.INVITE_NOTIFICATION, onInviteNotification);
-  socket.on(SERVER_EVENTS.MESSAGE_ERROR, (data) => { console.log("Message Error : ", data) })
-  socket.on("connect_error", onConnectError);
+    ChatRoomStore.getState().handleIncomingMessage(message);
+
+    const status: Status = isChattingWithSender ? "Seen" : "Delivered";
+    sendMessageStatus({
+      messageid: message.messageid,
+      receiverid: message.senderid,
+      status,
+    });
+
+    void updateMessageStatusInDb(message.messageid, status);
+  };
+
+  const onPresenceUpdate = (presence: PresencePayload) => {
+    if (!presence?.userid || typeof presence.isActive !== "boolean") {
+      console.warn("Invalid presence payload:", presence);
+      return;
+    }
+
+    ContactStore.getState().updateContactPresence(presence);
+  };
+
+  const onInviteNotification = (user: UserInfoType) => {
+    useNotificationStore.getState().showModal(
+      { username: user.username, avatarUrl: user.avatarUrl },
+      "invite notification",
+    );
+  };
+
+  const onMessageStatus = (payload: MessageStatusPayload) => {
+    if (
+      !payload?.messageid ||
+      typeof payload.status !== "string" ||
+      !isValidStatus(payload.status)
+    ) {
+      console.warn("Invalid message status payload:", payload);
+      return;
+    }
+
+    ChatRoomStore.getState().updateMessageStatus(payload.messageid, payload.status);
+    void updateMessageStatusInDb(payload.messageid, payload.status);
+  };
+
+  const onMessageError = (error: unknown) => {
+    console.error("Message error:", error);
+  };
+
+  const listenerMap = new Map<string, (...args: any[]) => void>([
+    ["connect", (...args) => socketStatusHandlers.onConnect(socket)],
+    ["disconnect", (...args) => socketStatusHandlers.onDisconnect(args[0])],
+    ["connect_error", (...args) => socketStatusHandlers.onConnectError(args[0])],
+    [SERVER_EVENTS.MESSAGE_NEW, onNewMessage],
+    [SERVER_EVENTS.MESSAGE_ACK, onMessageStatus],
+    [SERVER_EVENTS.PRESENCE_UPDATE, onPresenceUpdate],
+    [SERVER_EVENTS.MESSAGE_STATUS, onMessageStatus],
+    [SERVER_EVENTS.INVITE_NOTIFICATION, onInviteNotification],
+    [SERVER_EVENTS.MESSAGE_ERROR, onMessageError],
+  ]);
+
+  listenerMap.forEach((handler, event) => socket.on(event, handler));
 
   return () => {
-    socket.off("connect", onConnect);
-    socket.off("disconnect", onDisconnect);
-    socket.off(SERVER_EVENTS.MESSAGE_NEW, onNewMessage);
-    socket.off(SERVER_EVENTS.MESSAGE_ACK, onMessageAck);
-    socket.off(SERVER_EVENTS.PRESENCE_UPDATE, onPresence);
-    socket.off(SERVER_EVENTS.MESSAGE_STATUS, onMessageStatus);
-    socket.off(SERVER_EVENTS.INVITE_NOTIFICATION, onInviteNotification);
-    socket.off("connect_error", onConnectError);
+    listenerMap.forEach((handler, event) => socket.off(event, handler));
   };
 }
+
+// Backwards-compatible export for existing imports.
+export const registerSocketListners = registerSocketListeners;

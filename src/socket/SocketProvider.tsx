@@ -1,7 +1,7 @@
 import { useAuthStore } from "@/store/auth-store";
 import { useSocketStore } from "@/store/socketStore";
 import React, { useEffect } from "react";
-import { registerSocketListners } from "./registersListeners";
+import { registerSocketListeners } from "./registersListeners";
 import { socket } from "./socket";
 
 export function SocketProvider({ children }: { children: React.ReactNode }) {
@@ -15,7 +15,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
     }
 
     useSocketStore.getState().setStatus("connecting");
-    const cleanup = registerSocketListners(socket);
+    const cleanup = registerSocketListeners(socket);
 
     if (!socket.connected) {
       socket.connect();
