@@ -54,7 +54,7 @@ export default function NotificationCard() {
   return (
     <Animated.View
       style={{ transform: [{ translateY }] }}
-      className="absolute top-4 left-0 right-0 px-3 z-50"
+      className="absolute top-8 left-0 right-0 px-3 z-50"
     >
       <TouchableOpacity
         activeOpacity={0.9}

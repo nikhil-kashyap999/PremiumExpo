@@ -65,7 +65,7 @@ function MessageModal() {
       style={{ opacity: fadeAnim }}
     >
       <Animated.View
-        className="z-40 min-h-[180px] w-[85%] max-w-[340px] justify-between rounded-[14px] bg-black/50 px-[15px] pt-[15px] shadow-lg shadow-black/25 elevation-10"
+        className="z-40 min-h-[180px] w-[85%] max-w-[340px] justify-between rounded-[14px] bg-black px-[15px] pt-[15px] shadow-lg shadow-black/25 elevation-10"
         style={{ transform: [{ scale: scaleAnim }] }}
       >
         <View className="mb-[25px] w-full">
