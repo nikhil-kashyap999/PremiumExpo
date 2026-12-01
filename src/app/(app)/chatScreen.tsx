@@ -14,11 +14,15 @@ import { KeyboardAvoidingView, View } from "react-native";
 export default function ChatScreen() {
   const { id }: { id: string } = useLocalSearchParams();
   const contact = ContactStore((s) => s.getContact(id));
+  const removeParticipant = useAuthStore((s) => s.removeParticipant);
   const setParticipentInStore = useAuthStore((s) => s.setParticipant);
   const participant = contact ?? dummyContact;
 
   useEffect(() => {
     if (contact) setParticipentInStore(contact);
+    return () => {
+      removeParticipant();
+    };
   }, [contact, setParticipentInStore]);
 
   return (
