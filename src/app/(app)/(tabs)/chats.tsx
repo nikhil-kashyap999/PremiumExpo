@@ -1,4 +1,11 @@
-import { FlatList, RefreshControl, Text, TextInput, View } from "react-native";
+import {
+  FlatList,
+  RefreshControl,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
@@ -78,9 +85,9 @@ export default function ChatsScreen() {
       <Header title="Chats" />
       <Animated.View
         entering={FadeInDown.duration(400)}
-        className={"py-2 px-2"}
+        className="py-2 px-2 flex-row gap-x-2 items-center"
       >
-        <View className="rounded-xl py-1 px-4 shadow-neutral-300 shadow-lg z-10 dark:border dark:border-neutral-800 dark:bg-neutral-900 bg-neutral-300 flex-row items-center">
+        <View className="rounded-xl flex-1 py-1 px-4 shadow-neutral-300 shadow-lg z-10 dark:border dark:border-neutral-800 dark:bg-neutral-900 bg-neutral-300 flex-row items-center">
           <Feather name="search" size={25} color="gray" />
           <TextInput
             className="dark:color-white color-black ml-2 flex-1"
@@ -90,6 +97,9 @@ export default function ChatsScreen() {
             onChangeText={setSearchQuery}
           />
         </View>
+        <TouchableOpacity className="w-12 h-12 dark:bg-neutral-800 bg-neutral-300 rounded-full items-center justify-center" onPress={fetchContacts}>
+          <Feather name="refresh-cw" size={24} color="black" />
+        </TouchableOpacity>
       </Animated.View>
       {hasContacts ? (
         <FlatList
