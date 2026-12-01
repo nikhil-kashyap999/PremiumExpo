@@ -50,7 +50,7 @@ export const ChatRoomStore = create<DefualtProp>((set, get) => ({
       receiverid: participentid,
       createdAt: msgObj.createdAt
     });
-    saveMessages(msgObj, { isIncoming: false });
+    void saveMessages(msgObj);
   },
 
   handleIncomingMessage: async (msg) => {
@@ -61,13 +61,13 @@ export const ChatRoomStore = create<DefualtProp>((set, get) => ({
         senderId: msg.senderid,
         isReceived: true,
         textMsg: msg.message,
-        createdAt: toMillis(),
+        createdAt: toMillis(msg.createdAt),
         status: "Sent",
       };
       if (msg.senderid === useAuthStore.getState().participant?._id) {
         ChatRoomStore.getState().setMessage(msgObj);
       }
-      await saveMessages(msgObj, { isIncoming: true });
+      await saveMessages(msgObj);
     } catch (e) {
       console.error("Failed to save incoming message:", e);
     }

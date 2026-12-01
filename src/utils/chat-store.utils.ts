@@ -1,5 +1,5 @@
 export const getConversationId = (a: string, b: string) =>
-  [a, b].sort().join("-");
+  [a, b].sort().join(":");
 
 export const toMillis = (value?: number | string): number => {
   if (typeof value === "number" && Number.isFinite(value)) return value;
