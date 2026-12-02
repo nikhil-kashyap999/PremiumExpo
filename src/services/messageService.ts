@@ -44,13 +44,12 @@ export async function fetchConversationMessages(
   const { data } = await axiosApi.get("/api/message/after", {
     params: { conversationId, limit: 50, ...(after ? { after } : {}) },
   });
-
   return extractMessages(data)
     .map((message): NewMessage | null => {
       const senderId = message.senderId ?? message.senderid;
       const receiverId = message.receiverId ?? message.receiverid;
       const textMsg = message.message ?? message.text;
-      const id = message.id ?? message._id ?? message.messageid ?? message.messageId;
+      const id = message.messageid ?? message.messageId ?? message.id ?? message._id;
       if (!id || !senderId || !receiverId || typeof textMsg !== "string") return null;
 
       return {
@@ -67,5 +66,4 @@ export async function fetchConversationMessages(
     .sort((a, b) => a.createdAt - b.createdAt);
 }
 
-export const getLatestSyncedMessageId = (cached: Message[]) =>
-  cached.findLast((message) => message.status !== "Pending" && message.status !== "Error")?.id;
+export const getLatestSyncedMessageId = (cached: Message[]) => cached.findLast((message) => message.status !== "Pending" && message.status !== "Error")?.id;

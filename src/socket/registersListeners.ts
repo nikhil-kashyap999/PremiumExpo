@@ -23,19 +23,19 @@ interface MessageStatusPayload {
 
 const socketStatusHandlers = {
   onConnect(socket: Socket) {
-    console.log("Connected:", socket.id);
+    // console.log("Connected:", socket.id);
     useSocketStore.getState().setStatus("connected");
   },
 
   onDisconnect(reason: string) {
-    console.log("Disconnected:", reason);
+    // console.log("Disconnected:", reason);
     useSocketStore
       .getState()
       .setStatus(reason === "io client disconnect" ? "disconnected" : "connecting");
   },
 
   onConnectError(error: Error) {
-    console.log("Connection error:", error.message);
+    // console.log("Connection error:", error.message);
     useSocketStore.getState().setStatus("connecting");
   },
 };

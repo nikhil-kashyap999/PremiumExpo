@@ -123,7 +123,7 @@ export default function ContactCard({
         <View className="h-full flex-row items-center justify-end">
           {unreadCount > 0 && (
             <View
-              className="min-w-6 px-2 py-1 rounded-full bg-black items-center justify-center"
+              className="w-6 h-6 rounded-full bg-black items-center justify-center"
               accessibilityLabel={`${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"}`}
             >
               <Text className="text-white text-xs font-bold">

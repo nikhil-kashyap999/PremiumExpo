@@ -50,7 +50,6 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ user: user, isAuthenticated: true });
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        console.log(error.response?.data);
         return error.response?.data?.message ?? "Falied to sent request";
       }
     }

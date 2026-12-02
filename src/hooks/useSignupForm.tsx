@@ -32,7 +32,6 @@ export default function useSignupForm() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [selectedAvatar, setSelectedAvatar] = useState<AvatarType | null>(null);
 
-
   const validateForm = () => {
     setErrors({});
     if (
@@ -106,7 +105,6 @@ export default function useSignupForm() {
         }
       }
     } catch (error) {
-      console.log("error while signup, ", error);
       createToast("Error in register");
     } finally {
       setIsLoading(false);

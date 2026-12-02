@@ -15,7 +15,6 @@ export const useExploreStore = create<DefaultProp>(() => ({
       return res.data?.message;
     } catch (e) {
       if (axios.isAxiosError(e)) {
-        console.log(e.response?.data.message);
         useToast.getState().createToast(e.response?.data.message ?? "Error while sending invite");
       }
     }

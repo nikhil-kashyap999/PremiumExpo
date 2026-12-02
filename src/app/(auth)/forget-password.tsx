@@ -38,7 +38,6 @@ export default function ForgetPassword() {
       const { data } = await axiosApi.post("/api/auth/forget-password", {
         Email: email,
       });
-      console.log(data);
       await TokenStorage.setAccessToken(data?.token);
       createToast(data.message);
       if (data.success) setStatus("success");

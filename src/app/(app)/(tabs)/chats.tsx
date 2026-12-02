@@ -97,10 +97,13 @@ export default function ChatsScreen() {
             onChangeText={setSearchQuery}
           />
         </View>
-        <TouchableOpacity className="w-12 h-12 dark:bg-neutral-800 bg-neutral-300 rounded-full items-center justify-center" onPress={fetchContacts}>
-          <Feather name="refresh-cw" size={24} color="black" />
-        </TouchableOpacity>
       </Animated.View>
+      <TouchableOpacity
+        className="w-12 h-12 dark:bg-neutral-800 bg-neutral-300 rounded-full items-center justify-center absolute bottom-10 right-5 z-50"
+        onPress={fetchContacts}
+      >
+        <Feather name="refresh-cw" size={24} color="black" />
+      </TouchableOpacity>
       {hasContacts ? (
         <FlatList
           data={filteredContacts}

@@ -64,12 +64,7 @@ export default function ResetPasswordScreen() {
           {/* Inner modules ek ek karke upar aayenge */}
           <Animated.View className="px-1 mb-4">
             <Text className="mb-2 text-xl text-white">Enter OTP</Text>
-            <OtpInput
-              length={6}
-              autoFocus
-              onChange={setOTP}
-              onComplete={(c) => console.log(c)}
-            />
+            <OtpInput length={6} autoFocus onChange={setOTP} />
           </Animated.View>
 
           <Animated.View>
