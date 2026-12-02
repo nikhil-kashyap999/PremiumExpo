@@ -1,3 +1,4 @@
+import Constants from "expo-constants";
 import logo from "@/assets/images/logo.png";
 import { useEffect, useState } from "react";
 import { View, Text, Image } from "react-native";
@@ -5,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AuthSaplash() {
   const [dots, setDots] = useState(".");
+  const appVersion = Constants.expoConfig?.version;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -28,7 +30,9 @@ export default function AuthSaplash() {
 
       {/* Footer */}
       <View className="absolute bottom-6 items-center">
-        <Text className="text-sm color-neutral-400 mb-1">Version v0.0.1</Text>
+        <Text className="text-sm color-neutral-400 mb-1">
+          Version v{appVersion}
+        </Text>
         <Text className="text-sm color-neutral-400">
           Developed By <Text style={{ fontWeight: "700" }}>BlackCode</Text>
         </Text>
