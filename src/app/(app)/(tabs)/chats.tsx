@@ -128,7 +128,7 @@ export default function ChatsScreen() {
                 isActive={item.isActive}
                 unreadCount={item.unreadCount}
                 onPress={() => onContactClick(item._id)}
-                customStyle={"bg-neutral-300 dark:bg-neutral-800"}
+                customStyle="bg-neutral-300 dark:bg-neutral-800"
                 menuOptions={getMenuOptions(item)}
               />
             </Animated.View>
