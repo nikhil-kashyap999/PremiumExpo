@@ -99,7 +99,7 @@ export default function ChatsScreen() {
         </View>
       </Animated.View>
       <View className="w-full px-4 text-xs flex flex-row justify-between">
-        <Text className="text-neutral-800 dark:text-neutral-500">
+        <Text className="text-neutral-800 dark:text-neutral-500 font-semibold">
           Recent messages
         </Text>
         <Text className="text-neutral-800 dark:text-neutral-500">
