@@ -78,11 +78,11 @@ export default function profile() {
 
         <View className="w-full px-1">
           <TouchableOpacity
-            className="dark:bg-neutral-800 bg-neutral-200 rounded-xl py-4 px-4 flex-row justify-between items-center"
+            className="dark:bg-neutral-800 bg-neutral-200 rounded-xl py-4 px-4 flex-row gap-x-3 justify-center items-center"
             onPress={logout}
           >
-            <Text className="text-center font-bold text-red-600">Logout</Text>
-            <Icon name="logout" size={25} color={"red"} />
+            <Icon name="logout" size={20} color={"red"} />
+            <Text className="text-center font-bold text-red-600">Sign out</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

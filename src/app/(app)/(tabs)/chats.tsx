@@ -98,6 +98,14 @@ export default function ChatsScreen() {
           />
         </View>
       </Animated.View>
+      <View className="w-full px-4 text-xs flex flex-row justify-between">
+        <Text className="text-neutral-800 dark:text-neutral-500">
+          Recent messages
+        </Text>
+        <Text className="text-neutral-800 dark:text-neutral-500">
+          {contacts.length} contacts
+        </Text>
+      </View>
       <TouchableOpacity
         className="w-12 h-12 dark:bg-neutral-800 bg-neutral-300 rounded-full items-center justify-center absolute bottom-10 right-5 z-50"
         onPress={fetchContacts}

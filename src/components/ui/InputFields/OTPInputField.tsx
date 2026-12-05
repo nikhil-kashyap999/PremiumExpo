@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   TextInput,
-  NativeSyntheticEvent,
-  TextInputKeyPressEventData,
+  type TextInputKeyPressEvent,
+  type TextInputInstance,
 } from "react-native";
 
 type Props = {
@@ -22,7 +22,7 @@ export default function OtpInput({
   autoFocus = false,
 }: Props) {
   const [otp, setOtp] = useState<string[]>(Array(length).fill(""));
-  const inputRefs = useRef<(TextInput | null)[]>([]);
+  const inputRefs = useRef<(TextInputInstance | null)[]>([]);
 
   const update = (newOtp: string[]) => {
     setOtp(newOtp);
@@ -51,7 +51,7 @@ export default function OtpInput({
   };
 
   const handleKeyPress = (
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    e: TextInputKeyPressEvent,
     index: number,
   ) => {
     if (e.nativeEvent.key !== "Backspace") return;

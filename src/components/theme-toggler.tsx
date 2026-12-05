@@ -13,18 +13,18 @@ export default function ThemeSelector() {
   const setMode = useThemeStore((s) => s.setMode);
 
   return (
-    <View className="rounded-xl bg-neutral-200 dark:bg-neutral-800 p-1 mb-4">
+    <View className="rounded-3xl bg-neutral-200 dark:bg-neutral-800 p-1 mb-4">
       <View className="flex-row items-center px-3 mb-1">
         <View className="w-10 h-10 rounded-2xl justify-center items-center mr-4">
           <Icon
-            name={"light-mode"}
+            name={"color-lens"}
             size={25}
             color={mode === "dark" ? "white" : "black"}
           />
         </View>
         <View>
           <Text className="text-black dark:text-white font-bold">
-            Change Theme
+            Appearence
           </Text>
           <Text className="text-neutral-800 dark:text-neutral-500 mt-1 text-sm">
             Switch to dark and light mode

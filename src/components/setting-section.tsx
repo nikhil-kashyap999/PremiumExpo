@@ -13,7 +13,7 @@ export default function SettingSection({ heading }: { heading?: string }) {
       )}
 
       <View
-        className={`rounded-2xl mb-4 overflow-hidden bg-neutral-200 dark:bg-neutral-800`}
+        className={`rounded-3xl mb-4 overflow-hidden bg-neutral-200 dark:bg-neutral-800`}
       >
         <SectionItem
           title="Notifications"

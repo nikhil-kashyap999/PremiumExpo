@@ -22,14 +22,14 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon sf="bubble.left.and.bubble.right" md="forum" />
       </NativeTabs.Trigger>
 
+      <NativeTabs.Trigger name="explore">
+        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="magnifyingglass" md="explore" />
+      </NativeTabs.Trigger>
+
       <NativeTabs.Trigger name="requests">
         <NativeTabs.Trigger.Label>Requests</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="person.badge.plus" md="person_add" />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="magnifyingglass" md="person_search" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="profile">

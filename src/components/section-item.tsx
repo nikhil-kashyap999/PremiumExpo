@@ -20,7 +20,7 @@ export default function SectionItem({
   isLast = false,
   disbaled = false,
 }: PropType) {
-  const mode = useThemeStore(s=>s.mode);
+  const mode = useThemeStore((s) => s.mode);
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -28,7 +28,11 @@ export default function SectionItem({
       className={`flex-row items-center rounded-2xl p-4 flex-1 ${!isLast && "border-b-neutral-600"}`}
     >
       <View className="w-10 h-10 rounded-2xl justify-center items-center mr-4">
-        <Icon name={icon} size={25} color={mode==="dark"?"white":"black"} />
+        <Icon
+          name={icon}
+          size={23}
+          color={mode === "dark" ? "white" : "black"}
+        />
       </View>
       <View className="flex-1">
         <Text className="font-bold color-black dark:color-white">{title}</Text>
@@ -36,6 +40,7 @@ export default function SectionItem({
           <Text className="color-neutral-500 mt-1 text-sm">{subtitle}</Text>
         )}
       </View>
+      <Icon name="chevron-right" size={20} color={"gray"} />
     </TouchableOpacity>
   );
 }
