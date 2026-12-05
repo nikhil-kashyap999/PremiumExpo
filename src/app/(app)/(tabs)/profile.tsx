@@ -82,7 +82,7 @@ export default function profile() {
             onPress={logout}
           >
             <Icon name="logout" size={20} color={"red"} />
-            <Text className="text-center font-bold text-red-600">Sign out</Text>
+            <Text className="text-center font-bold text-red-500">Sign out</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
